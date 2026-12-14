@@ -1,0 +1,52 @@
+name: Build and deploy chess site
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up Emscripten
+        uses: emscripten-core/setup-emsdk@v16
+        with:
+          version: 4.0.23
+      - name: Build WebAssembly chess engine
+        run: bash web/build-web.sh
+      - name: Test WebAssembly engine
+        run: node web/test-engine.cjs
+      - name: Assemble static website
+        run: |
+          mkdir _site
+          cp web/index.html web/styles.css web/app.js web/engine-worker.js web/service-worker.js web/chess-engine.js web/chess-engine.wasm _site/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

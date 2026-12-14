@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+web/chess-engine.js
+web/chess-engine.wasm
+_site/

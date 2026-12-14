@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111613">
+  <title>Boardroom · Chess</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Boardroom home">
+        <span class="brand-mark">♞</span>
+        <span><strong>BOARDROOM</strong><small>THE QUIET GAME</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="engine-pill"><i></i> LOCAL ENGINE</span>
+        <button class="icon-button" id="flip-button" title="Flip board" aria-label="Flip board">⇅</button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <section class="board-column" aria-label="Chess game">
+        <div class="player-strip opponent-strip">
+          <div class="player-avatar avatar-dark">♟</div>
+          <div class="player-meta"><strong id="opponent-name">PracticeBot</strong><span id="opponent-caption">Your opponent</span></div>
+          <span class="turn-indicator" id="opponent-turn"></span>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Chessboard"></div>
+          <div class="thinking-overlay" id="thinking-overlay" hidden><span></span><b>Thinking</b></div>
+        </div>
+        <div class="player-strip self-strip">
+          <div class="player-avatar avatar-light">♙</div>
+          <div class="player-meta"><strong id="self-name">You</strong><span id="self-caption">White · to move</span></div>
+          <span class="turn-indicator" id="self-turn"></span>
+        </div>
+        <p class="board-hint"><span>Tip</span> Select a piece to see its legal moves, then choose a highlighted square.</p>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">GAME ROOM</span><h1 id="game-title">A new match</h1></div>
+          <span class="live-dot" aria-label="Connected"></span>
+        </div>
+
+        <div class="status-card" id="status-card">
+          <div class="status-icon" id="status-icon">♙</div>
+          <div><span class="eyebrow">POSITION</span><strong id="status-title">White to move</strong><small id="status-detail">Choose a piece to begin</small></div>
+        </div>
+
+        <div class="captured-block">
+          <div class="section-label"><span>CAPTURED</span><span class="capture-score" id="material-score">Even material</span></div>
+          <div class="captured-row"><span class="captured-side">White</span><span class="captured-pieces" id="white-captured"></span></div>
+          <div class="captured-row"><span class="captured-side">Black</span><span class="captured-pieces" id="black-captured"></span></div>
+        </div>
+
+        <div class="moves-block">
+          <div class="section-label"><span>MOVE HISTORY</span><span class="move-count" id="move-count">0 moves</span></div>
+          <div class="move-list" id="move-list"><div class="empty-history"><span>♘</span><p>Your game will appear here.</p></div></div>
+        </div>
+
+        <div class="controls">
+          <button class="button button-primary" id="new-game-button"><span>＋</span> New game</button>
+          <div class="control-row">
+            <button class="button button-secondary" id="restart-button">↻ <span>Restart</span></button>
+            <button class="button button-secondary" id="undo-button">↶ <span>Undo</span></button>
+            <button class="button button-secondary" id="resign-button">⚑ <span>Resign</span></button>
+          </div>
+        </div>
+        <footer class="panel-footer"><span>♜</span> YOUR BOARD. YOUR RULES. YOUR MOVE.</footer>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="new-game-dialog" class="dialog-card">
+    <form method="dialog" id="new-game-form">
+      <div class="dialog-top"><span class="eyebrow">SET UP A MATCH</span><button class="dialog-close" value="cancel" aria-label="Close">×</button></div>
+      <h2>How would you like to play?</h2>
+      <div class="mode-options">
+        <label class="mode-option"><input type="radio" name="mode" value="computer" checked><span class="option-icon">♟</span><span><b>Against the engine</b><small>Play PracticeBot</small></span></label>
+        <label class="mode-option"><input type="radio" name="mode" value="local"><span class="option-icon">♙</span><span><b>Two players</b><small>Share this board</small></span></label>
+      </div>
+      <div class="color-picker" id="color-picker"><span class="section-label">PLAY AS</span><div class="color-options">
+        <label><input type="radio" name="color" value="w" checked><span>♔ <b>White</b></span></label>
+        <label><input type="radio" name="color" value="b"><span>♚ <b>Black</b></span></label>
+      </div></div>
+      <button class="button button-primary dialog-start" id="start-game-button" value="start">Start game <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="promotion-dialog" class="dialog-card promotion-card">
+    <form method="dialog"><span class="eyebrow">PAWN PROMOTION</span><h2>Choose a piece</h2><div class="promotion-options" id="promotion-options"></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
